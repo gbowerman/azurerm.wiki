@@ -1,3 +1,5 @@
+Here is a list of functions _azurerm_ currently supports. Feel free to add more..
+
 ### Azure Container Service
 ```
 create_container_service(access_token, subscription_id, resource_group, service_name,
