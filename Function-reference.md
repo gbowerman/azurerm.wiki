@@ -103,6 +103,7 @@ get_access_token(tenant_id, application_id, application_secret) # get an Azure a
     # Note you can set optional environment variables which allow you to join national clouds
     # e.g. for China.. AZURE_AUTH_ENDPOINT='https://login.chinacloudapi.cn/', AZURE_RESOURCE_ENDPOINT='https://management.core.chinacloudapi.cn/', AZURE_RM_ENDPOINT='https://management.chinacloudapi.cn'.
 get_access_token_from_cli() # gets a current access token from a local CLI cache. If this token has expired you will need to run 'az login' to refresh it
+get_subscription_from_cli(name=None) # get the default, or named, subscription id from CLI's local cache - will only work if CLI local cache is present on the machine (i.e. you ran 'az login' once or are in Azure Cloud Shell)
 list_locations(access_token, subscription_id) # list available locations for a subscription
 list_subscriptions(access_token) # list the available Azure subscriptions for this application  
 ```
