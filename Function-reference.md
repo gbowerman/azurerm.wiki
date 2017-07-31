@@ -12,6 +12,16 @@ list_container_services(access_token, subscription_id, resource_grou) # list the
 list_container_services_sub(access_token, subscription_id) # list the container services in a subscription
 ```
 
+
+### Azure Container Instances
+```
+create_container_instance(access_token, subscription_id, resource_group, location, container_name, image, iptype='public', port=80, cpu=1.0, memgb=1.5, ostype='Linux') #create a new container instance
+delete_container_instance(access_token, subscription_id, resource_group, container_name) # delete a named container instance
+get_container_instance(access_token, subscription_id, resource_group, container_name) # get details about a container instance
+list_container_instances_sub(access_token, subscription_id) # list all container instances in a subscription
+list_container_instances(access_token, subscription_id, resource_group) # list container instances in a resource group
+list_container_instances_sub(access_token, subscription_id) # list all container instances in a subscription
+```
 ### Deployments
 ```
 show_deployment(access_token, subscription_id, resource_group, deployment_name) # show deployment status/details
