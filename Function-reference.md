@@ -3,8 +3,9 @@ Here is a list of functions _azurerm_ currently supports. Feel free to add more.
 ### Azure Container Service
 ```
 create_container_service(access_token, subscription_id, resource_group, service_name,
-    agent_count, agent_vm_size, agent_dns, master_dns, admin_user, public_key, location,
-    master_count=3, orchestrator='DCOS', app_id=None, app_secret=None) # create a new container service - use app_id, app_secret if orchestrator='Kubernetes'
+    agent_count, agent_vm_size, agent_dns, master_dns, admin_user, location, public_key=None, 
+    master_count=3, orchestrator='DCOS', app_id=None, app_secret=None, admin_password=None, 
+    ostype='Linux') # create a new container service - use app_id, app_secret if orchestrator='Kubernetes'
 delete_container_service(access_token, subscription_id, resource_group, container_service_name) # delete a named container service
 get_container_service(access_token, subscription_id, resource_group, service_name) # get details about an Azure Container Server
 list_acs_operations(access_token) # list available Container Server operations
