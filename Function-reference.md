@@ -16,13 +16,16 @@ list_container_services_sub(access_token, subscription_id) # list the container 
 
 ### Azure Container Instances
 ```
-create_container_instance(access_token, subscription_id, resource_group, location, container_name, image, iptype='public', port=80, cpu=1.0, memgb=1.5, ostype='Linux') #create a new container instance
-delete_container_instance(access_token, subscription_id, resource_group, container_name) # delete a named container instance
-get_container_instance(access_token, subscription_id, resource_group, container_name) # get details about a container instance
-list_container_instances_sub(access_token, subscription_id) # list all container instances in a subscription
-list_container_instances(access_token, subscription_id, resource_group) # list container instances in a resource group
-list_container_instances_sub(access_token, subscription_id) # list all container instances in a subscription
+create_container_definition(container_name, image, port=80, cpu=1.0, memgb=1.5, environment=None) # create a container definition as a Python dictionary object. A list of these can be passed to create_container_group()
+create_container_group(access_token, subscription_id, resource_group, container_group_name,
+                              container_list, location, ostype='Linux', port=80, iptype='public') # create a group of containers in the named resource group
+delete_container_group(access_token, subscription_id, resource_group, container_group_name) # delete a group of containers
+get_container_group(access_token, subscription_id, resource_group, container_group_name) = Get details about a container group
+get_container_logs(access_token, subscription_id, resource_group, container_group_name, container_name=None) # get logs for a specific container
+list_container_groups(access_token, subscription_id, resource_group) # list the container groups in a resource group
+list_container_groups_sub(access_token, subscription_id) # list the container groups in a subscription
 ```
+
 ### Deployments
 ```
 show_deployment(access_token, subscription_id, resource_group, deployment_name) # show deployment status/details
